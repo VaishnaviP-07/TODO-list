@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2A0C1B">
+<title>Rose — Task Planner</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body>
+<div class="app-layout">
+  <aside id="sidebar" class="sidebar">
+    <a href="index.html" class="brand"><span class="brand-icon" aria-hidden="true">✓</span><span>rose<span class="brand-dot">.</span><small>TASK PLANNER</small></span></a>
+    <button id="side-add" class="primary side-add" type="button"><span>+</span> New task</button>
+    <nav aria-label="Task navigation">
+      <div class="nav-label">YOUR TASKS</div>
+      <button type="button" class="nav-item active" data-filter="all" aria-pressed="true"><span class="nav-icon">▤</span><span>All tasks</span><span class="nav-count" data-count="all">0</span></button>
+      <button type="button" class="nav-item" data-filter="today" aria-pressed="false"><span class="nav-icon">◷</span><span>Today</span><span class="nav-count" data-count="today">0</span></button>
+      <button type="button" class="nav-item" data-filter="upcoming" aria-pressed="false"><span class="nav-icon">↗</span><span>Upcoming</span><span class="nav-count" data-count="upcoming">0</span></button>
+      <button type="button" class="nav-item" data-filter="overdue" aria-pressed="false"><span class="nav-icon">!</span><span>Overdue</span><span class="nav-count" data-count="overdue">0</span></button>
+      <button type="button" class="nav-item" data-filter="completed" aria-pressed="false"><span class="nav-icon">✓</span><span>Completed</span><span class="nav-count" data-count="completed">0</span></button>
+      <div class="nav-label category-label">CATEGORIES</div>
+      <button type="button" class="nav-item" data-filter="Work" aria-pressed="false"><span class="category-dot work"></span><span>Work</span><span class="nav-count" data-count="Work">0</span></button>
+      <button type="button" class="nav-item" data-filter="Study" aria-pressed="false"><span class="category-dot study"></span><span>Study</span><span class="nav-count" data-count="Study">0</span></button>
+      <button type="button" class="nav-item" data-filter="Personal" aria-pressed="false"><span class="category-dot personal"></span><span>Personal</span><span class="nav-count" data-count="Personal">0</span></button>
+    </nav>
+    <div class="sidebar-footer"><div class="storage-icon">▣</div><div><strong>Local workspace</strong><small id="storage-status">Tasks saved on this device</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="breadcrumb"><button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button><span>Workspace</span><span class="slash">/</span><strong id="breadcrumb">All tasks</strong></div><div class="top-actions"><span id="header-date" class="header-date"></span><button id="help-button" type="button" class="icon-button" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button></div></header>
+    <div class="content">
+      <div class="page-heading"><div><h1>Make today count<span>.</span></h1><p>Organize your tasks, set priorities and track your progress.</p></div><button type="button" id="main-add" class="primary">+ Add task</button></div>
+      <section class="overview" aria-label="Task overview">
+        <article class="progress-card"><div class="progress-copy"><span class="progress-label">YOUR PROGRESS</span><h2 id="progress-text">Ready to start.</h2><p id="progress-detail">Add your first task to begin.</p><div class="progress-track" role="progressbar" id="progress-track" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div></div><div class="progress-ring" id="progress-ring"><div><strong id="progress-number">0%</strong><span>complete</span></div></div></article>
+        <div class="stats"><article class="stat"><span>Total tasks</span><strong id="total-count">0</strong><small>All your tasks</small></article><article class="stat"><span>In progress</span><strong id="active-count">0</strong><small>Still to do</small></article><article class="stat"><span>Completed</span><strong id="completed-count">0</strong><small>Finished tasks</small></article></div>
+      </section>
+      <section class="tasks-panel" aria-label="Task list">
+        <div class="panel-heading"><div><h2 id="list-title">All tasks</h2><p id="list-count">0 tasks</p></div><button type="button" id="clear-completed" class="text-button" disabled>Clear completed</button></div>
+        <div class="toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Search tasks..." aria-label="Search tasks"></label><div class="select-wrap"><label for="status-filter" class="sr-only">Task status</label><select id="status-filter"><option value="all">All statuses</option><option value="active">In progress</option><option value="completed">Completed</option></select></div><div class="select-wrap"><label for="sort" class="sr-only">Sort tasks</label><select id="sort"><option value="newest">Newest first</option><option value="due">Due date</option><option value="priority">Priority</option><option value="name">Name A–Z</option></select></div></div>
+        <div class="task-list" id="task-list"></div>
+        <div class="empty" id="empty"><div class="empty-icon" aria-hidden="true">✓</div><h3 id="empty-title">Your list is clear.</h3><p id="empty-copy">Add a task to get started.</p><button class="primary" id="empty-add" type="button">+ Create task</button></div>
+      </section>
+      <footer class="footer"><span>Rose · Task planner</span><button id="shortcut-link" class="text-button" type="button">Keyboard shortcuts ↗</button></footer>
+    </div>
+  </main>
+</div>
+<div class="toast-zone" id="toasts" aria-live="polite"></div>
+<dialog id="task-dialog" aria-labelledby="dialog-title">
+  <div class="modal-head"><span class="modal-icon" aria-hidden="true">✓</span><button type="button" class="icon-button" data-close="task-dialog" aria-label="Close">×</button></div>
+  <h2 id="dialog-title">Create a task</h2><p id="dialog-intro">Give your task a name and set its details.</p>
+  <form id="task-form" novalidate>
+    <div class="field"><label for="task-title">Task name <span>*</span></label><input id="task-title" maxlength="100" placeholder="e.g. Finish assignment" required aria-describedby="title-error"><small id="title-error" class="error"></small></div>
+    <div class="field"><label for="task-description">Description <span class="optional">Optional</span></label><textarea id="task-description" rows="3" maxlength="500" placeholder="Add notes or details..." aria-describedby="description-error"></textarea><small id="description-error" class="error"></small></div>
+    <div class="form-grid"><div class="field"><label for="task-category">Category</label><select id="task-category"><option>Personal</option><option>Work</option><option>Study</option></select><small id="category-error" class="error"></small></div><div class="field"><label for="task-priority">Priority</label><select id="task-priority"><option>Low</option><option selected>Medium</option><option>High</option></select><small id="priority-error" class="error"></small></div></div>
+    <div class="field"><label for="task-due">Due date <span class="optional">Optional</span></label><input id="task-due" type="date" aria-describedby="due-error"><small id="due-error" class="error"></small></div>
+    <div class="modal-actions"><button class="secondary" type="button" data-close="task-dialog">Cancel</button><button class="primary" id="task-submit" type="submit"><span>Create task</span><i class="spinner" hidden></i></button></div>
+  </form>
+</dialog>
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <div class="modal-head"><span class="modal-icon" aria-hidden="true">!</span><button type="button" class="icon-button" data-close="confirm-dialog" aria-label="Close">×</button></div><h2 id="confirm-title">Delete task?</h2><p id="confirm-copy"></p><div class="modal-actions"><button class="secondary" type="button" data-close="confirm-dialog">Cancel</button><button class="primary" type="button" id="confirm-action"><span>Delete</span><i class="spinner" hidden></i></button></div>
+</dialog>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <div class="modal-head"><span class="modal-icon" aria-hidden="true">⌨</span><button type="button" class="icon-button" data-close="help-dialog" aria-label="Close">×</button></div><h2 id="help-title">Keyboard shortcuts</h2><p>Quickly manage your workspace.</p>
+  <dl class="shortcuts"><div><dt>New task</dt><dd><kbd>N</kbd></dd></div><div><dt>Search tasks</dt><dd><kbd>/</kbd></dd></div><div><dt>Show all tasks</dt><dd><kbd>1</kbd></dd></div><div><dt>Show today's tasks</dt><dd><kbd>2</kbd></dd></div><div><dt>Show completed tasks</dt><dd><kbd>3</kbd></dd></div><div><dt>Close popup</dt><dd><kbd>Esc</kbd></dd></div></dl><button class="primary wide" type="button" data-close="help-dialog">Got it</button>
+</dialog>
+</body>
+</html>
